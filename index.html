@@ -5,52 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emanuele Ceschia</title>
 <meta name="description" content="Portfolio di Emanuele Ceschia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#111;--muted:#666;--line:#ddd}
-  *{box-sizing:border-box} body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45}
-  main{max-width:1100px;margin:0 auto;padding:48px 24px 80px}
-  h1{font-size:clamp(28px,5vw,54px);font-weight:400;margin:0 0 8px;letter-spacing:-.02em}
-  .intro{font-size:clamp(18px,2.6vw,26px);max-width:42ch;margin:24px 0}
-  .links{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0 64px}
-  a{color:var(--ink);text-underline-offset:3px}
-  .project{border-top:1px solid var(--line);padding:36px 0}
-  .project img{width:100%;height:auto;display:block;background:#f2f2f2}
-  .project h2{font-size:clamp(22px,3.4vw,36px);font-weight:400;margin:20px 0 4px}
-  .meta{color:var(--muted);margin:0 0 12px}
-  .desc{max-width:65ch;margin:0 0 8px}
-  .role{color:var(--muted);font-style:italic;margin:0}
-  footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}
+  :root{--bg:#fafafa;--ink:#141414;--muted:#8a8a8a;--line:#e3e3e3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+  main{max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,72px) 96px}
+  header{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+  .label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  nav{display:flex;gap:28px}
+  nav a{color:var(--ink);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+  nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  h1{font-size:clamp(56px,11vw,168px);font-weight:700;letter-spacing:-.04em;line-height:.95;margin:72px 0 24px;text-transform:uppercase}
+  .intro{font-size:clamp(18px,2.4vw,26px);font-weight:300;max-width:34ch;margin:0 0 96px}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:40px}
+  .section-head h2{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.03em;margin:0;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .project{text-decoration:none;color:var(--ink);display:block}
+  .thumb{position:relative;overflow:hidden;background:#ececec;aspect-ratio:4/3}
+  .thumb.tall{aspect-ratio:3/4}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+  .thumb .overlay{position:absolute;inset:0;background:rgba(20,20,20,.88);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;opacity:0;transition:opacity .3s ease}
+  .project:hover .overlay{opacity:1}
+  .overlay .t{font-size:clamp(24px,3vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+  .overlay .m{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#bbb;margin-top:8px}
+  .caption{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 0;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .caption .t{font-weight:500;font-size:18px}
+  .caption .m{color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+  .desc{color:#444;font-weight:300;max-width:60ch;margin:12px 0 0}
+  footer{margin-top:120px;border-top:1px solid var(--ink);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer a{color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
-  <h1>emanueleceschia</h1>
+  <header>
+    <span class="label">Emanuele Ceschia</span>
+    <nav>
+      <a href="#lavori">Lavori</a>
+      <a href="#info">Info</a>
+      <a href="https://www.instagram.com/scattandodiquaedila/">Instagram</a>
+    </nav>
+  </header>
+
+  <h1>Emanuele<br>Ceschia</h1>
   <!-- MODIFICA QUI: presentazione -->
-  <p class="intro">Ciao! Mi chiamo Emanuele Ceschia. [Scrivi qui in due righe chi sei, cosa fai e dove.]</p>
-  <nav class="links">
-    <a href="https://www.instagram.com/scattandodiquaedila/">instagram</a>
-    <a href="https://www.instagram.com/_ceschiello_/">instagram 2</a>
-    <a href="mailto:tuamail@esempio.com">email</a>
-  </nav>
+  <p class="intro">[Scrivi qui in due righe chi sei, cosa fai e dove. Esempio: architetto e computational designer, lavoro tra progetto, ricerca e fotografia.]</p>
 
-  <!-- COPIA QUESTO BLOCCO PER OGNI PROGETTO -->
-  <section class="project">
-    <img src="images/progetto-1.jpg" alt="Progetto 1">
-    <h2>Titolo progetto</h2>
-    <p class="meta">Luogo, 2026</p>
-    <p class="desc">Descrizione breve del progetto: cosa è, per chi, cosa lo rende interessante.</p>
-    <p class="role">architettura, fotografia</p>
-  </section>
+  <div class="section-head" id="lavori">
+    <h2>Lavori selezionati</h2>
+    <span class="label">2023 — 2026</span>
+  </div>
 
-  <section class="project">
-    <img src="images/progetto-2.jpg" alt="Progetto 2">
-    <h2>Secondo progetto</h2>
-    <p class="meta">Luogo, 2025</p>
-    <p class="desc">Descrizione breve del progetto.</p>
-    <p class="role">design, ricerca</p>
-  </section>
+  <div class="grid">
+    <!-- COPIA QUESTO BLOCCO PER OGNI PROGETTO.
+         Sostituisci il div.placeholder con: <img src="images/progetto-1.jpg" alt="Titolo"> -->
+    <a class="project" href="#">
+      <div class="thumb">
+        <div class="placeholder">Immagine progetto</div>
+        <div class="overlay"><span class="t">Titolo progetto</span><span class="m">Architettura — 2026</span></div>
+      </div>
+      <div class="caption"><span class="t">Titolo progetto</span><span class="m">Luogo — 2026</span></div>
+      <p class="desc">Descrizione breve del progetto.</p>
+    </a>
 
-  <footer>© 2026 Emanuele Ceschia</footer>
+    <a class="project" href="#">
+      <div class="thumb tall">
+        <div class="placeholder">Immagine progetto</div>
+        <div class="overlay"><span class="t">Secondo progetto</span><span class="m">Ricerca — 2025</span></div>
+      </div>
+      <div class="caption"><span class="t">Secondo progetto</span><span class="m">Luogo — 2025</span></div>
+      <p class="desc">Descrizione breve del progetto.</p>
+    </a>
+  </div>
+
+  <footer id="info">
+    <span class="label">© 2026 Emanuele Ceschia</span>
+    <span class="label"><a href="https://www.instagram.com/_ceschiello_/">@_ceschiello_</a> · <a href="https://www.instagram.com/scattandodiquaedila/">@scattandodiquaedila</a></span>
+  </footer>
 </main>
 </body>
 </html>
